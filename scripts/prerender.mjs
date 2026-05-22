@@ -71,6 +71,7 @@ const template = fs.readFileSync(path.resolve(distDir, "index.html"), "utf-8");
 
 // ── 3. Render each route and write the HTML ─────────────────────────────────
 let rendered = 0;
+const renderedRoutes = [];
 
 for (const route of prerenderRoutes) {
   try {
@@ -120,6 +121,7 @@ for (const route of prerenderRoutes) {
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, page);
+    renderedRoutes.push(route);
     rendered++;
   } catch (err) {
     console.error(`[prerender] FAILED ${route}:`, err.message);
@@ -132,12 +134,13 @@ console.log(
 
 // ── 4. Generate sitemap.xml ──────────────────────────────────────────────────
 {
-  const { blogPosts } = await import(path.resolve(serverDir, "entry-server.js").replace("entry-server.js", "entry-server.js")).then(() => import(path.resolve(serverDir, "entry-server.js"))).catch(() => ({}));
-
   const SITE = "https://method-lab.ai";
   const today = new Date().toISOString().split("T")[0];
 
-  const urls = prerenderRoutes.map((route) => {
+  // Only list routes that actually rendered to a 200 HTML file. Listing a
+  // route that failed to prerender puts a dead URL in the sitemap, which
+  // search engines flag as an "incorrect page in sitemap.xml".
+  const urls = renderedRoutes.map((route) => {
     let priority = "0.7";
     let changefreq = "monthly";
     if (route === "/") { priority = "1.0"; }
