@@ -18,6 +18,7 @@ export interface BlogPost {
   excerpt: string;
   image?: string;
   imageAlt?: string;
+  faqItems?: { question: string; answer: string }[];
   sections: BlogSection[];
 }
 
@@ -5743,5 +5744,190 @@ export const blogPosts: BlogPost[] = [
     ],
     metaTitle: "Your Method Is Your Moat — And AI Can't Protect What Isn't Captured",
     metaDescription: "AI amplifies what exists. If your consulting method isn't documented with precision, AI produces volume without substance. Here's what needs to be captured first.",
+  },
+  {
+    slug: "recertification-process-and-certification-maintenance",
+    title: "The Recertification Process: A Guide to Certification Maintenance",
+    metaTitle: "The Recertification Process: A Complete Guide | Method Lab",
+    metaDescription: "Recertification keeps a credential credible long after the exam. This guide covers recertification cycles, CEUs, lapse policies, and registry design.",
+    publishedAt: "2026-05-22",
+    readTime: "11 min read",
+    category: "Certification Design",
+    excerpt: "A certification only stays valuable if it stays current. This pillar guide explains the recertification process end to end — cycles, CEUs, renewal, lapse and reinstatement policies, and the registry that makes it all verifiable.",
+    faqItems: [
+      { question: "How often is recertification required?", answer: "Most professional certifications use a one-, two-, or three-year recertification cycle, with three years being the most common. The right length depends on how quickly your field changes: fast-moving practice areas justify shorter cycles, while stable fields can sustain longer ones without letting competence drift." },
+      { question: "What is the difference between recertification and renewal?", answer: "Renewal is the administrative act of extending a credential — submitting the application, attesting to the code of conduct, and paying the fee. Recertification is the broader process that includes renewal plus the substantive requirement to demonstrate continued competence, usually through continuing education or reassessment." },
+      { question: "How many CEUs should a recertification cycle require?", answer: "There is no universal number — it should reflect the amount of learning a practitioner genuinely needs to stay current in your field. Estimate the hours of continuing education that maintain competence over the cycle, convert them to CEUs, and require that a meaningful share is tied directly to your body of knowledge." },
+      { question: "What happens if a certification lapses?", answer: "After the renewal deadline, most programs offer a grace period of 60 to 90 days during which the credential can still be renewed with a late fee. After the grace period, the credential is marked inactive in the registry. Reinstatement is then possible through a defined pathway involving missed continuing education, a reinstatement fee, and for longer lapses, re-sitting part or all of the assessment." },
+      { question: "Can recertification be done without a second exam?", answer: "Yes. Most professional certifications do not require a full re-examination each cycle. Continuing education and CEUs are the most common alternative, sometimes combined with documented practice hours, peer review, or a portfolio. Re-examination is usually reserved for long lapses or fields where a periodic assessed reset of competence is essential." },
+    ],
+    sections: [
+      {
+        type: "paragraph",
+        content: "A certification is not a one-time achievement. It is a claim that has to stay true. The recertification process — the structured set of requirements a credential holder meets to keep their certification current — is what keeps that claim honest. Without it, a certification only proves what someone knew on the day they passed an exam, not what they are competent to do today.",
+      },
+      {
+        type: "paragraph",
+        content: "Certification maintenance is often the least-designed part of a credentialing program. Most of the effort goes into the front end: eligibility rules, the exam, the initial assessment. Recertification gets bolted on later, if at all. That is a mistake. The maintenance program is what separates a durable professional credential from a one-time certificate, and it is the longest relationship you will have with the people you certify.",
+      },
+      {
+        type: "paragraph",
+        content: "This guide covers the recertification process end to end: what it is, the components every certification maintenance program needs, how to design the cycle step by step, how to handle lapses and reinstatement, and the mistakes that quietly erode a credential over time.",
+      },
+      {
+        type: "h2",
+        content: "What Recertification Is — and Why It Exists",
+      },
+      {
+        type: "paragraph",
+        content: "Recertification is the periodic process by which a certified practitioner demonstrates that they still meet the standard their credential represents. Where initial certification answers the question can this person do the work, recertification answers a harder one: can they still do it, given everything that has changed since they were certified.",
+      },
+      {
+        type: "paragraph",
+        content: "Three forces make recertification necessary. Competence decays when skills are not used or refreshed. Fields move, so the body of knowledge a credential certifies is never static. And market trust depends on currency — employers and clients assume a current credential reflects current ability. A certification with no maintenance requirement silently breaks that assumption.",
+      },
+      {
+        type: "callout",
+        content: "A certification without a recertification process is a snapshot. A certification with one is a guarantee that renews. The market pays for the guarantee, not the snapshot.",
+      },
+      {
+        type: "h2",
+        content: "The Core Components of a Certification Maintenance Program",
+      },
+      {
+        type: "paragraph",
+        content: "Every credible certification maintenance program is built from the same four components. How you configure them depends on your field and your practitioners, but leaving any one of them out creates a gap that erodes the credential.",
+      },
+      {
+        type: "h3",
+        content: "Recertification Cycles and Timelines",
+      },
+      {
+        type: "paragraph",
+        content: "The recertification cycle is the period between renewals — most commonly one, two, or three years. Shorter cycles keep practitioners closer to the standard but raise the administrative and financial burden on credential holders. Longer cycles are easier to sustain but risk letting competence drift. A three-year cycle is the most common balance in professional certification, with annual touchpoints in between.",
+      },
+      {
+        type: "h3",
+        content: "Continuing Education and CEUs",
+      },
+      {
+        type: "paragraph",
+        content: "Continuing education is the most widely used recertification mechanism. Practitioners earn Continuing Education Units, or CEUs, by completing qualifying learning activities, and must accumulate a defined number within each cycle. CEUs work because they are flexible, measurable, and create an ongoing reason for practitioners to stay engaged with your body of knowledge.",
+      },
+      {
+        type: "h3",
+        content: "Renewal Requirements and Fees",
+      },
+      {
+        type: "paragraph",
+        content: "Beyond continuing education, most programs require a renewal application, an attestation that the practitioner still adheres to the program code of conduct, and a renewal fee. The fee is not just revenue — it funds the registry, verification, and program governance that make the credential worth holding. Set it high enough to sustain the program and low enough that renewal is never the reason a good practitioner walks away.",
+      },
+      {
+        type: "h3",
+        content: "Credential Verification and Digital Badges",
+      },
+      {
+        type: "paragraph",
+        content: "A maintenance program is only as credible as the public record behind it. A current, accurate credential registry lets employers and clients confirm that a certification is active — and see when it lapsed. Digital badges extend that verification to the places practitioners actually display their credentials, from LinkedIn to email signatures, with the renewal status encoded so a lapsed credential cannot quietly keep signaling currency.",
+      },
+      {
+        type: "h2",
+        content: "How to Design a Recertification Process, Step by Step",
+      },
+      {
+        type: "paragraph",
+        content: "If you are building certification maintenance from scratch, work through these steps in order. Each one depends on the decisions made before it.",
+      },
+      {
+        type: "numbered-list",
+        items: [
+          "Define what currency means for your credential. Decide what a practitioner must do, learn, or demonstrate to be considered still competent in your field.",
+          "Set the cycle length. Choose a renewal period that matches how quickly your field changes — one year for fast-moving practice areas, three years for stable ones.",
+          "Choose your maintenance mechanisms. Decide the mix of continuing education, CEUs, practice hours, reassessment, or peer review that a practitioner must complete each cycle.",
+          "Quantify the requirement. Translate the mechanisms into specific, countable targets — for example, a set number of CEUs, with a minimum share tied directly to your body of knowledge.",
+          "Design the lapse and reinstatement policy. Define the grace period, the late fee, and the pathway back for credentials that expire (covered in detail below).",
+          "Build the registry and verification layer. Stand up a public registry and a verification method so anyone can confirm a credential is current.",
+          "Automate the communication schedule. Set the reminder cadence that carries a practitioner from twelve months before expiry through renewal — the single highest-leverage investment in renewal rates.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Lapse, Grace Periods, and Reinstatement",
+      },
+      {
+        type: "paragraph",
+        content: "Some practitioners will miss a renewal deadline. A maintenance program needs a defined, documented answer for what happens next — not an improvised one. The standard structure has three stages.",
+      },
+      {
+        type: "paragraph",
+        content: "The grace period is a short window after expiry, often 60 to 90 days, during which the practitioner can still renew, usually with a late fee. The credential is treated as current during the grace period. After the grace period, the credential lapses: it is marked inactive in the registry and the practitioner may no longer claim it. Reinstatement is the defined pathway back — typically requiring the practitioner to make up the missed continuing education, pay a reinstatement fee, and in longer lapses, re-sit some or all of the assessment.",
+      },
+      {
+        type: "paragraph",
+        content: "The principle behind a good lapse policy is that it should be firm enough to protect the credential and humane enough that a lapse is recoverable. A policy that makes reinstatement effectively impossible does not protect your standard — it just loses you practitioners.",
+      },
+      {
+        type: "h2",
+        content: "Common Certification Maintenance Mistakes",
+      },
+      {
+        type: "bullet-list",
+        items: [
+          "Designing the maintenance program after launch. Recertification rules decided after the first cohort is already certified are almost always weaker and harder to enforce fairly.",
+          "Setting continuing education requirements that have nothing to do with your body of knowledge. If any training counts, CEUs measure activity, not currency in your method.",
+          "Treating the renewal fee as the whole point. A fee with no real maintenance behind it tells practitioners the credential is a subscription, not a standard.",
+          "Having no registry, or an out-of-date one. If lapsed and current credentials look the same to an employer, recertification is invisible and therefore worthless.",
+          "Silent communication. Programs that do not remind practitioners of upcoming deadlines see renewal rates fall — and then blame the practitioners.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Frequently Asked Questions",
+      },
+      {
+        type: "h3",
+        content: "How often is recertification required?",
+      },
+      {
+        type: "paragraph",
+        content: "Most professional certifications use a one-, two-, or three-year recertification cycle, with three years being the most common. The right length depends on how quickly your field changes: fast-moving practice areas justify shorter cycles, while stable fields can sustain longer ones without letting competence drift.",
+      },
+      {
+        type: "h3",
+        content: "What is the difference between recertification and renewal?",
+      },
+      {
+        type: "paragraph",
+        content: "Renewal is the administrative act of extending a credential — submitting the application, attesting to the code of conduct, and paying the fee. Recertification is the broader process that includes renewal plus the substantive requirement to demonstrate continued competence, usually through continuing education or reassessment. Renewal alone keeps the paperwork current; recertification keeps the credential meaningful.",
+      },
+      {
+        type: "h3",
+        content: "How many CEUs should a recertification cycle require?",
+      },
+      {
+        type: "paragraph",
+        content: "There is no universal number — it should reflect the amount of learning a practitioner genuinely needs to stay current in your field. A practical approach is to estimate the hours of continuing education that maintain competence over the cycle, convert them to CEUs, and require that a meaningful share is tied directly to your body of knowledge rather than to any unrelated training.",
+      },
+      {
+        type: "h3",
+        content: "What happens if a certification lapses?",
+      },
+      {
+        type: "paragraph",
+        content: "After the renewal deadline, most programs offer a grace period of 60 to 90 days during which the credential can still be renewed with a late fee. After the grace period, the credential is marked inactive in the registry and can no longer be claimed. Reinstatement is then possible through a defined pathway, typically involving making up missed continuing education, paying a reinstatement fee, and for longer lapses, re-sitting part or all of the assessment.",
+      },
+      {
+        type: "h3",
+        content: "Can recertification be done without a second exam?",
+      },
+      {
+        type: "paragraph",
+        content: "Yes. Most professional certifications do not require a full re-examination each cycle. Continuing education and CEUs are the most common alternative, sometimes combined with documented practice hours, peer review, or a portfolio. Re-examination is usually reserved for long lapses or for fields where a periodic, formally assessed reset of competence is essential.",
+      },
+      {
+        type: "paragraph",
+        content: "A well-designed recertification process is not overhead — it is the mechanism that compounds the value of your credential year after year. If you are building or rebuilding certification maintenance for your program, Method Lab helps founders and institutions design the cycle, the requirements, and the governance that make a credential durable.",
+      },
+    ],
   },
 ];
