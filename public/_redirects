@@ -1,16 +1,26 @@
-# Trailing-slash canonicalization
-# Redirect non-trailing-slash blog URLs to trailing-slash versions
-# This prevents Google from indexing both /slug and /slug/ as separate pages
-/blog/*  /blog/:splat/  301
-/case-studies/*  /case-studies/:splat/  301
-/systems-of-trust/*  /systems-of-trust/:splat/  301
-/for/*  /for/:splat/  301
+# Trailing-slash canonicalization (Cloudflare Pages _redirects)
+#
+# IMPORTANT: We previously used wildcard splat rules like
+#   /blog/*  /blog/:splat/  301
+# which inadvertently matched URLs that already had a trailing slash
+# (e.g. /blog/foo/ → /blog/foo// — a double-slash redirect error).
+# Per GSC, this produced ~40 "Redirect error" entries blocking indexing.
+#
+# Strategy now:
+# 1. Canonicalization is enforced server-side via <link rel="canonical">
+#    tags rendered into each prerendered HTML page (see Helmet usage
+#    in src/pages/*.tsx). Google consolidates duplicate paths via canonical.
+# 2. Static, finite list of explicit non-slash → slash redirects below
+#    handles the most common entry points without any risk of looping.
+# 3. The sitemap (scripts/prerender.mjs) emits trailing-slash URLs only,
+#    so crawlers should never request the non-slash variant from us.
 
 # Static pages — redirect non-trailing-slash to trailing-slash
 /systems-of-trust  /systems-of-trust/  301
 /method-capture  /method-capture/  301
 /glossary  /glossary/  301
 /blog  /blog/  301
+/case-studies  /case-studies/  301
 /strategy-sprint  /strategy-sprint/  301
 /trust-building-artifacts  /trust-building-artifacts/  301
 /fractional-credential-operations  /fractional-credential-operations/  301
@@ -20,6 +30,7 @@
 /curriculum-assessment-design  /curriculum-assessment-design/  301
 /brand-infrastructure  /brand-infrastructure/  301
 /120-day-pilot  /120-day-pilot/  301
-/case-studies  /case-studies/  301
 /prompt-kit  /prompt-kit/  301
 /why  /why/  301
+/worksheet  /worksheet/  301
+/call  /call/  301
