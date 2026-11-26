@@ -12,7 +12,7 @@ begin
     url := 'https://hhghlcrfjvjnrhhhpysq.supabase.co/functions/v1/notify-assessment',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
-      'Authorization', 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhoZ2hsY3JmanZqbnJoaGhweXNxIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDU0ODEzNywiZXhwIjoyMDkwMTI0MTM3fQ.W_LwSQL8RdJc6KxxLxZ_dG5p2nYXyIc6lqQBtWPi3g0'
+      'Authorization', 'Bearer <ANON_KEY>' -- key removed 2026-11-26; the live function is set in the Supabase SQL editor, not here
     ),
     body := jsonb_build_object(
       'type', 'INSERT',
