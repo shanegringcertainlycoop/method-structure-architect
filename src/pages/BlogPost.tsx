@@ -214,6 +214,20 @@ const BlogPost = () => {
             }))
           })}</script>
         )}
+        {post.faqItems && post.faqItems.length > 0 && (
+          <script type="application/ld+json">{JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": post.faqItems.map((faq) => ({
+              "@type": "Question",
+              "name": faq.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+              }
+            }))
+          })}</script>
+        )}
       </Helmet>
 
       <SiteNav onRequestAssessment={() => setAssessmentOpen(true)} />
